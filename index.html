@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Program 5</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.7.7/handlebars.min.js"></script>
+</head>
+<body>
+	<h1>Select a Major</h1>
+	<p>
+		<button type="button" onclick="getData('CIT')">CIT Majors</button>
+		<button type="button" onclick="getData('BUS')">Business Majors</button>
+	</p>
+	<h3>We filter our dataset by Majors</h3>
+	<div id="table">
+	</div>
+
+<script type="text/x-handlebars-template" id="template">
+	<table>
+	<tr><th>Name</th><th>Major</th><th>Midterm</th><th>Final</th></tr>
+		{{#each rows}}
+		<tr>
+			<td>{{name}}</td><td>{{major}}</td><td>{{midterm}}</td><td>{{final}}</td>
+		</tr>
+		{{/each}}
+	</table>
+</script>
+
+<script>
+	async function getData(selectedMajor){
+		var response = await fetch('cit5student.json');
+		
+		if(response.ok){
+			var data = await response.json();
+			var students = data.filter((student) => student.major == selectedMajor);
+			
+			var templateText = document.getElementById('template').innerHTML;
+			var compiledTemplateText = Handlebars.compile(templateText);
+			var compiledHTML = compiledTemplateText({rows: students});
+			
+			document.getElementById('table').innerHTML = compiledHTML;
+		}
+		else{
+			document.getElementById('table').innerHTML = "There was an error, or students were not found.";
+		}
+	}
+</script>
+</body>
+</html>

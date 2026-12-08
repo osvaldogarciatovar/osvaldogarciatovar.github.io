@@ -62,7 +62,7 @@ let app = Vue.createApp({
 		async getData() {
 			const response = await fetch('tickets1.json')
 			this.tickets = await response.json()
-			tickets = tickets.filter( (ticket) => ((ticket.actual_speed - ticket.posted_speed) >= 25 );     
+			tickets = tickets.filter( (ticket) => (ticket.actual_speed - ticket.posted_speed) >= 25);     
 		},
 	}
   })
